@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego del Ahorcado - Adivina la palabra antes de que se complete el dibujo">
+    <title>Juego del Ahorcado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Pantalla de Bienvenida -->
+        <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-content">
+                <div class="welcome-icon">🎮</div>
+                <h1>El Ahorcado</h1>
+                <p>Pon a prueba tu vocabulario y adivina la palabra antes de que se complete el dibujo.</p>
+                <button id="start-game-btn" class="start-game-btn">
+                    <span>🚀</span> ¡Comenzar Juego!
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla del Juego (oculta al inicio) -->
+        <div id="game-screen" class="game-screen hidden">
+            <div class="header">
+                <h1>🎮 El Ahorcado</h1>
+                <p class="subtitle">¡Adivina la palabra antes de que sea tarde!</p>
+            </div>
+
+            <div class="game-content">
+                <div class="hangman-section">
+                    <div class="hangman-frame">
+                        <svg id="hangman-svg" viewBox="0 0 200 250">
+                            <!-- Base -->
+                            <line class="gallows" x1="20" y1="230" x2="100" y2="230" />
+                            <!-- Poste vertical -->
+                            <line class="gallows" x1="60" y1="230" x2="60" y2="20" />
+                            <!-- Poste horizontal -->
+                            <line class="gallows" x1="60" y1="20" x2="140" y2="20" />
+                            <!-- Cuerda -->
+                            <line class="gallows" x1="140" y1="20" x2="140" y2="50" />
+
+                            <!-- Partes del cuerpo (ocultas inicialmente) -->
+                            <circle id="head" class="body-part hidden" cx="140" cy="70" r="20" />
+                            <line id="body" class="body-part hidden" x1="140" y1="90" x2="140" y2="150" />
+                            <line id="left-arm" class="body-part hidden" x1="140" y1="110" x2="110" y2="130" />
+                            <line id="right-arm" class="body-part hidden" x1="140" y1="110" x2="170" y2="130" />
+                            <line id="left-leg" class="body-part hidden" x1="140" y1="150" x2="110" y2="190" />
+                            <line id="right-leg" class="body-part hidden" x1="140" y1="150" x2="170" y2="190" />
+                        </svg>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Intentos</span>
+                            <span id="attempts" class="stat-value">0 / 6</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Puntuación</span>
+                            <span id="score" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="word-section">
+                    <div class="category-badge">
+                        <span id="category">Categoría</span>
+                    </div>
+
+                    <div id="word-display" class="word-display">
+                        <!-- Las letras se generan dinámicamente -->
+                    </div>
+
+                    <div id="keyboard" class="keyboard">
+                        <!-- El teclado se genera dinámicamente -->
+                    </div>
+
+                    <div class="hint-section">
+                        <button id="hint-btn" class="hint-btn">
+                            <span class="hint-icon">💡</span>
+                            <span>Pista</span>
+                        </button>
+                        <p id="hint-text" class="hint-text hidden"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor de emojis animados -->
+            <div id="emoji-container" class="emoji-container"></div>
+
+            <button id="new-game-btn" class="new-game-btn">
+                <span>🔄</span> Nueva Partida
+            </button>
+        </div>
+
+        <!-- Modal de resultado -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <div id="modal-icon" class="modal-icon"></div>
+                <h2 id="modal-title"></h2>
+                <p id="modal-message"></p>
+                <p id="modal-word" class="modal-word"></p>
+                <button id="modal-btn" class="modal-btn">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/words.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
